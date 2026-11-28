@@ -1,6 +1,7 @@
 # Universal Arcade for Game Bub rev 4
 
-Combined hardware-test core with **57 ROM-set recipes across 22 main games**.
+Combined core with **57 ROM-set recipes across 22 main games**. Version 0.3.0
+requires firmware v1.1.0-beta5 or later and was owner-tested on it (works well).
 Lady Bug test2 is owner-confirmed, including sound. Mr. Do! gameplay is
 owner-confirmed on the combined build; its exact set and sound were not
 specified. Other games require hardware testing; bootstrap simulations are

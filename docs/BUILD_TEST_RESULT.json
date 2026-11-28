@@ -80,6 +80,13 @@
     "rtl/universal/zerohour/zerohour_sound.sv": "81120016bc76d3cd4a0cb6ab5be7ed38679d39f2269c182a494b4898d0263571"
   },
   "device_tested": true,
+  "device_confirmed_release": {
+    "version": "0.3.0",
+    "firmware": "1.1.0-beta5",
+    "owner_report": "they seem to work well",
+    "date": "2026-11-28",
+    "exact_sets": null
+  },
   "device_confirmed_combined": {
     "game": "Mr. Do!",
     "version": "0.2.0-test1",

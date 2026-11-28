@@ -34,7 +34,8 @@ def main():
    assert len(data)==g['size'] and f'{zlib.crc32(data):08x}'==g['crc32']
    assert hashlib.sha256(data).hexdigest()==g['sha256']
    entries.append((path,f"roms/Universal/{g['rom_filename']}"))
- out=ROOT/'build'/('Universal-57-games-rev4-private-test.zip' if a.private else 'Universal-57-games-rev4-ROM-free-test.zip')
+ version=json.loads((ROOT/'metadata/core.json').read_text())['metadata']['version']
+ out=ROOT/'build'/('Universal-57-games-rev4-private-test.zip' if a.private else f'Universal_GameBub_v{version}.zip')
  with zipfile.ZipFile(out,'w',zipfile.ZIP_DEFLATED) as z:
   for path,name in entries:z.write(path,name)
   z.writestr('SHA256SUMS.txt',''.join(f'{hashlib.sha256(path.read_bytes()).hexdigest()}  {name}\n' for path,name in entries))

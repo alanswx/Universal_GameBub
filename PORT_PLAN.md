@@ -516,5 +516,7 @@ Credits: README Credits section, core.json author/description and the ROM
 builder footer now credit Rodimus (Universal MiSTer core) and Arnim Laeuger
 (Lady Bug), with the port credited to Alan Steremberg.
 
-State: see BUILD_TEST_RESULT.json for the routed beta5 build. Not yet
-device-tested on v1.1 firmware.
+State: see BUILD_TEST_RESULT.json for the routed beta5 build. Owner
+hardware test on firmware v1.1.0-beta5, 2026-11-28: "they seem to work
+well" (sets not itemized). Released as v0.3.0 (GitHub Release, ROM-free
+`Universal_GameBub_v0.3.0.zip`), with the bitstream that was tested.

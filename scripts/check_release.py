@@ -2,7 +2,7 @@
 """
 Check a release zip against the Game Bub Core Directory's rules.
 
-    python3 scripts/check_release.py build/Universal-57-games-rev4-ROM-free-test.zip
+    python3 scripts/check_release.py build/Universal_GameBub_v<version>.zip
 
 The directory (https://github.com/gamebub/core-directory, cores.gamebub.net)
 scans each repository's latest GitHub Release and drops any .zip whose cores
