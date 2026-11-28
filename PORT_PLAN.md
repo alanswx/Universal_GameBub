@@ -502,8 +502,8 @@ alanswx/framework checkout. The only conflict was `HandheldTop.scala`
 capabilities, so the informational rotation register moved to `0x010C`.
 The rest of the patch applied unchanged; `FramebufferTransform` still
 matches beta5's `framebufferReadAddress` width and read delays.
-**The branch must be pushed to alanswx/framework before the submodule pin
-can be cloned by anyone else.**
+The branch was pushed to alanswx/framework on 2026-11-27. MCR_GameBub
+v0.7.0 uses the same commit.
 
 Core changes: `InputV0` -> `InputBasicV0`; audio ports are now
 `logic signed [15:0]` (the core already produced two's-complement samples).
