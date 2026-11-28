@@ -27,10 +27,13 @@
   "framework": {
     "url": "https://github.com/alanswx/framework.git",
     "path": "framework",
-    "commit": "6e5adf7ed3d8776f504d55e6dbb8d6fcc5cfa930",
-    "branch": "feature/video-rotation",
-    "upstream_base": "db9d3b0e7989db4a8edc66e47b843097d71f078c",
-    "must_use": "tested opt-in arcade rotation fork; do not substitute stock framework"
+    "commit": "c5dc0d5c441d2d88a1f8ebc372eb71cd8eb92340",
+    "branch": "feature/video-rotation-beta5",
+    "upstream_base": "3845381be15929c4b51b92e60e41ec5094509e47",
+    "must_use": "tested opt-in arcade rotation fork; do not substitute stock framework",
+    "upstream_version": "v1.1.0-beta5",
+    "previous_pin": "6e5adf7ed3d8776f504d55e6dbb8d6fcc5cfa930 (feature/video-rotation on db9d3b0)",
+    "rebase_note": "Rotation register moved 0x0108 -> 0x010C; upstream beta5 uses 0x0108 for input capabilities"
   },
   "reference_snapshot": {
     "repo": "https://github.com/alanswx/MCR_GameBub",
@@ -53,5 +56,12 @@
     "build": "0.1.0-test2",
     "owner_report": "works very well and sound works",
     "other_games": "Mr. Do! gameplay owner-confirmed on 0.2.0-test1; exact set and sound not specified; other games pending"
+  },
+  "firmware": {
+    "repo": "https://github.com/elipsitz/gamebub",
+    "branch": "v1.1-beta",
+    "checked_commit": "5fea4639",
+    "min_firmware": "1.1.0-beta.5",
+    "note": "v1.1 firmware requires top-level min_firmware in core.json (info.rs, commit 1196393b)"
   }
 }

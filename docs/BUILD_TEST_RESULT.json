@@ -1,35 +1,35 @@
 {
   "target": "gamebub_rev4",
   "core_id": "alanswx.Universal",
-  "version": "0.2.0-test1",
+  "version": "0.3.0",
   "universal_pin": "2a8a4515b9f0c796c79da25f8b0c49a1a8eaadaf",
-  "framework_pin": "6e5adf7ed3d8776f504d55e6dbb8d6fcc5cfa930",
+  "framework_pin": "c5dc0d5c441d2d88a1f8ebc372eb71cd8eb92340",
   "tool": "Vivado 2025.2",
   "timing": {
-    "setup_wns_ns": 0.291,
-    "hold_whs_ns": 0.039,
+    "setup_wns_ns": 0.326,
+    "hold_whs_ns": 0.024,
     "setup_failing_endpoints": 0,
     "hold_failing_endpoints": 0,
     "coverage_warning": "Inherited framework audioClock and external I/O timing coverage warnings; see PORT_PLAN.md"
   },
   "resources": {
-    "LUTs": 31341,
-    "FFs": 13489,
+    "LUTs": 31423,
+    "FFs": 13536,
     "BRAM36_tiles": 132.5,
     "BRAM36_available": 135,
     "DSPs": 66
   },
-  "bitstream_sha256": "bd12ea30b1042c164aaad6f815d90fb0d1753ae4f954c7ba7fc1a91998ffb838",
+  "bitstream_sha256": "c33e51673f896617cf06c8b0408f1d13228650d8c6b39558fba6b69333d80603",
   "source_sha256": {
     "build.mill": "8e8f979c1b825492cd76f27e4f09e811ed2828e2a0498caa78705100ca094560",
-    "chisel/src/Universal.scala": "009c3b298d5249376ccf9d7812bd0c33323b88742c607705109b3f3450ff942d",
+    "chisel/src/Universal.scala": "cb0ba95a76ea9508f95976c286a556ef28a2cf13dec91b86889f918a6e76f472",
     "rtl/gamebub/dpram_dc.sv": "c30313708770ab0fe481c598fe81df4aeb7ebefe8b958b93ad97d245b922f429",
     "rtl/gamebub/game_catalog.sv": "8804b0ed79928f94ca722a3c967b077f5cc5951bbd1ae927a1af8280767893c8",
     "rtl/gamebub/gb_clocks.sv": "ed96b70bc0e31d84afd63d863b211311d4a1c0d64c0959f94b415807cf0718c9",
     "rtl/gamebub/gb_universal_host.sv": "cc859faf908f3c2ab53c8f76824f9fbbbcff2efdcceeade8c14b7bf88bef34cb",
     "rtl/gamebub/gb_universal_inputs.sv": "84aaa8e4d2d4428cb957b5f16c06ec27981ae5bb7cf3225e02166ae16be648ad",
     "rtl/gamebub/gb_universal_video.sv": "abc563bae21fed95fdbeca8d05ea5cd33b488dfbbcce31fc3abc5f6a2526aa3f",
-    "rtl/gamebub/universal_gamebub.sv": "9f32d2f4320f10d6395557c5176d17c005aa1302b1d99e46fcceb05c273fe13e",
+    "rtl/gamebub/universal_gamebub.sv": "a256a2d659825227e73690641ad6f1701cd98b6d8393205b5d2df8d5ddc7d597",
     "rtl/universal/cheekyms/cheekyms_board.sv": "93f34f8683460be2489217fbde9498477f3f88f68b17b4d25096e04b74ed3bcc",
     "rtl/universal/cheekyms/cheekyms_sound.sv": "f41d4f62795c54921df6e131eb838dec4f0f0ff7a4e6967dbdf98cbd159cdd0b",
     "rtl/universal/cosmic/cosmic_board.sv": "643187fbf256d4d0671f68c33c4c0e78e7fd0209ce2ccd0edb580e4ad95d0e69",
@@ -186,6 +186,14 @@
       "m1_address_changes": 120008,
       "colored_pixels_total": 5643,
       "nonzero_audio_cycles": 3596067
+    },
+    "ladybug": {
+      "variant": 0,
+      "frames": 361,
+      "writes": 882121,
+      "m1_address_changes": 3100961,
+      "colored_pixels_total": 1110366,
+      "nonzero_audio_cycles": 7514725
     },
     "cheekyms": {
       "variant": 12,
@@ -546,14 +554,6 @@
       "m1_address_changes": 53196,
       "colored_pixels_total": 6888,
       "nonzero_audio_cycles": 0
-    },
-    "ladybug": {
-      "variant": 0,
-      "frames": 361,
-      "writes": 882121,
-      "m1_address_changes": 3100961,
-      "colored_pixels_total": 1110366,
-      "nonzero_audio_cycles": 7514725
     }
   },
   "gaps": [

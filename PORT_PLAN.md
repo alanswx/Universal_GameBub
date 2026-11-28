@@ -41,11 +41,11 @@ recipes at this revision; leave them unadvertised until researched.
 
 **Do not replace framework/ with stock gamebub/framework.** It is the public
 `alanswx/framework` fork, commit
-`6e5adf7ed3d8776f504d55e6dbb8d6fcc5cfa930`, on branch
-`feature/video-rotation`, based on upstream
-`db9d3b0e7989db4a8edc66e47b843097d71f078c`. This is the exact framework
-used by the working MCR v0.6.0 release. No new framework work is presumed
-necessary for this port.
+`c5dc0d5c441d2d88a1f8ebc372eb71cd8eb92340`, on branch
+`feature/video-rotation-beta5`, the same rotation change rebased onto
+upstream v1.1.0-beta5 `3845381be15929c4b51b92e60e41ec5094509e47` (2026-11-27; see section 11). The earlier pin,
+`6e5adf7` on `feature/video-rotation` (upstream `db9d3b0`), is the
+framework of the MCR v0.6.0 release and Universal 0.2.0-test1.
 
 Read docs/FRAMEWORK_ROTATION_SUMMARY.md and the accompanying patch. The
 write-up was copied from the MCR project; its MCR-specific relative links
@@ -61,7 +61,7 @@ refer to that original project, whose path is in docs/SOURCES.json.
   output blanking at a frame boundary. LCD/HDMI share the game transform.
 - The firmware menu retains its normal orientation. `displayRotate` corrects
   panel mounting at build time; do not disable it to rotate a game.
-- `0x0108` reports the requested transform, not a writable rotation setting
+- `0x010C` (`0x0108` before the beta5 rebase) reports the requested transform, not a writable rotation setting
   or necessarily the currently latched scanout orientation.
 - User settings and D-pad remapping belong in the core. Support upright,
   hold-clockwise and hold-counterclockwise grips as in MCR. Derive rotation
@@ -478,3 +478,43 @@ recipes, metadata and pinned submodule links only. The release has an explicit
 14-file allowlist with ZIP CRC and SHA256 manifest checks. No raw ROMs/PROMs,
 samples, screenshots, private ZIPs or credentials are included. Imported RTL
 and extracted original notices retain upstream whitespace intentionally.
+
+## 11. Firmware v1.1 / framework v1.1.0-beta5 upgrade — 2026-11-27
+
+Game Bub firmware `elipsitz/gamebub` branch `v1.1-beta` (checked at
+`5fea4639`) changes what a core must provide:
+
+- `core.json` must have a **top-level** `min_firmware` (firmware commit
+  `1196393b`, `info.rs`); the firmware refuses to load a core without it.
+  Set to `1.1.0-beta.5`, the framework release this core is built with.
+- The host input protocol changed for `InputExtendedV0` (firmware
+  `c94f4e60`), and `VibrateV0` was removed: cores must be rebuilt with the
+  v1.1.0-beta5 framework (`gamebub/framework` `3845381`).
+- `files.json` and `settings.json` are validated on load (unique ids,
+  4-byte aligned addresses below `0xF0000000`, exactly one file source,
+  valid list defaults, at most 16 files/settings). Ours already pass;
+  `scripts/check_metadata.py` now checks these and `min_firmware`.
+
+Framework: the rotation commit was cherry-picked onto upstream beta5 as
+`c5dc0d5` on local branch `feature/video-rotation-beta5` of the
+alanswx/framework checkout. The only conflict was `HandheldTop.scala`
+(imports; register map). Upstream beta5 now uses `0x0108` for input
+capabilities, so the informational rotation register moved to `0x010C`.
+The rest of the patch applied unchanged; `FramebufferTransform` still
+matches beta5's `framebufferReadAddress` width and read delays.
+**The branch must be pushed to alanswx/framework before the submodule pin
+can be cloned by anyone else.**
+
+Core changes: `InputV0` -> `InputBasicV0`; audio ports are now
+`logic signed [15:0]` (the core already produced two's-complement samples).
+Metadata: version `0.3.0`; author `Rodimus, Alan Steremberg`; description,
+`url` added; `scripts/package.py` stamps `release_date` into the packaged
+core.json and runs `scripts/check_release.py` (Game Bub Core Directory
+rules, copied from the ColecoVision port).
+
+Credits: README Credits section, core.json author/description and the ROM
+builder footer now credit Rodimus (Universal MiSTer core) and Arnim Laeuger
+(Lady Bug), with the port credited to Alan Steremberg.
+
+State: see BUILD_TEST_RESULT.json for the routed beta5 build. Not yet
+device-tested on v1.1 firmware.

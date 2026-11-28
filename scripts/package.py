@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Package the routed rev 4 test: ROM-free by default, --private includes owned ROM."""
-import argparse,hashlib,json,zipfile,zlib
+import argparse,datetime,hashlib,json,subprocess,sys,zipfile,zlib
 from pathlib import Path
 from check_metadata import check as check_metadata
 ROOT=Path(__file__).resolve().parents[1]
@@ -20,7 +20,11 @@ def main():
   assert hashlib.sha256((ROOT/name).read_bytes()).hexdigest()==digest,'Build report/source mismatch: '+name
 
  entries=[(bit,'cores/alanswx.Universal/'+bit.name)]
- entries += [(ROOT/'metadata'/n,'cores/alanswx.Universal/'+n) for n in ('core.json','files.json','settings.json')]
+ # The packaged core.json gets today's metadata.release_date (the repo copy has none).
+ core=json.loads((ROOT/'metadata/core.json').read_text());core['metadata']['release_date']=datetime.date.today().isoformat()
+ stamped=ROOT/'build/core.json';stamped.write_text(json.dumps(core,indent=2,ensure_ascii=False)+'\n')
+ entries += [(stamped,'cores/alanswx.Universal/core.json')]
+ entries += [(ROOT/'metadata'/n,'cores/alanswx.Universal/'+n) for n in ('files.json','settings.json')]
  entries += [(ROOT/'docs/TEST_INSTALL.txt','UNIVERSAL-INSTALL.txt'),(ROOT/'docs/NOTICE.md','NOTICE.md'),(ROOT/'web/Universal-ROM-Builder.html','Universal-ROM-Builder.html')]
  entries += [(ROOT/'docs/BUILD_TEST_RESULT.json','BUILD-INFO.json'),(ROOT/'gamedb/supported-games.tsv','supported-games.tsv'),(ROOT/'docs/UNAVAILABLE_RECIPES.json','unavailable-recipes.json')]
  entries += [(f,'licenses/'+f.name) for f in sorted((ROOT/'licenses').glob('*.txt'))]
@@ -38,6 +42,8 @@ def main():
   assert z.testzip() is None
   assert set(z.namelist())=={n for _,n in entries}|{'SHA256SUMS.txt'}
   for path,name in entries:assert z.read(name)==path.read_bytes()
+ # Game Bub Core Directory rules (scripts/check_release.py, from its sync.py).
+ subprocess.run([sys.executable,str(ROOT/'scripts/check_release.py'),str(out)],check=True)
  print(out)
  print(hashlib.sha256(out.read_bytes()).hexdigest())
 if __name__=='__main__':main()

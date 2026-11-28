@@ -1,9 +1,12 @@
 {
+  "min_firmware": "1.1.0-beta.5",
   "metadata": {
     "id": "alanswx.Universal",
     "name": "Universal Arcade",
-    "author": "Alan Steremberg",
-    "version": "0.2.0-test1",
+    "author": "Rodimus, Alan Steremberg",
+    "description": "Universal arcade boards (Lady Bug, Mr. Do!, Cosmic Alien, Space Panic and more). MiSTer core by Rodimus; Lady Bug board by Arnim Laeuger. Game Bub port by Alan Steremberg (alanswx).",
+    "version": "0.3.0",
+    "url": "https://github.com/alanswx/Universal_GameBub",
     "license": "See component notices"
   },
   "bitstreams": [

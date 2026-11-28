@@ -15,7 +15,7 @@ class Universal extends Module with Core {
     val videoTransform = new VideoTransformV0()
     val audio = new AudioV0()
     val host = new HostV0()
-    val input = new InputV0()
+    val input = new InputBasicV0()
   })
   bindExtModule("universal_gamebub", io, Map())
 }

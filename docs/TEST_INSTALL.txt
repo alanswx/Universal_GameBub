@@ -1,11 +1,11 @@
-Universal Arcade - combined 57-set test - Game Bub rev 4 - 0.2.0-test1
+Universal Arcade - combined 57-set test - Game Bub rev 4 - 0.3.0
 
 Extract the ROM-free release ZIP at the root of the Game Bub SD card,
 replacing the prior cores/alanswx.Universal files. Open the included offline
 Universal-ROM-Builder.html and drop your matching MAME ZIPs onto it. Export
 an SD-folder ZIP and extract that at the SD-card root to create roms/Universal.
-Launch Universal Arcade and choose a prepared game image. No firmware update or separate
-sound PROM is needed. Existing Lady Bug ROM files still work.
+Launch Universal Arcade and choose a prepared game image. Requires Game Bub firmware
+v1.1.0-beta5 or later. No separate sound PROM is needed. Existing Lady Bug ROM files still work.
 
 Lady Bug on test2 is owner-confirmed, including sound. Mr. Do! gameplay is
 owner-confirmed on the combined build; its exact set and sound were not

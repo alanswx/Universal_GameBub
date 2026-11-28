@@ -12,7 +12,8 @@ and extract it at the SD-card root, replacing `cores/alanswx.Universal`.
 Open the included offline ROM builder, supply your own matching MAME ZIPs,
 then export and extract its SD-folder ZIP. Launch Universal Arcade and choose
 a prepared image under `roms/Universal`. Read the [controls/install instructions](docs/TEST_INSTALL.txt).
-The existing Lady Bug ROM format is unchanged. No firmware update is needed.
+The existing Lady Bug ROM format is unchanged. Requires Game Bub firmware
+v1.1.0-beta5 or later (`min_firmware` in core.json); older firmware cannot load it.
 
 The self-contained [offline ROM builder](web/Universal-ROM-Builder.html)
 accepts matching MAME ZIPs, including merged/split parents, and exports individual
@@ -21,6 +22,16 @@ exact full-image size/CRC in the core. No game bytes are embedded in the page.
 Four alternative sets lack matching local chips and are explicitly listed in
 [unavailable recipes](docs/UNAVAILABLE_RECIPES.json). TMS18/19 have no pinned
 recipes and are not enabled.
+
+## Credits
+
+- **Rodimus**: the [Universal arcade MiSTer core](https://github.com/RodimusFVC/Arcade-Universal_MiSTer)
+  (all board families, sound and video logic) that this port is built from.
+- **Arnim Laeuger**: the original Lady Bug FPGA implementation used by that core.
+- **Daniel Wallner** (T80 Z80), **Sorgelig**, **Jim Gregory**, **Mike Stirling** (MC6845)
+  and **Jose Tejada Gomez** (jt89): components, with notices under `licenses/`.
+- **Alan Steremberg (alanswx)**: the Game Bub rev 4 port, offline ROM builder
+  and the framework rotation change.
 
 Clone with `git clone --recurse-submodules https://github.com/alanswx/Universal_GameBub.git`.
 The pinned upstream checkout contains third-party project history; ROMs and
